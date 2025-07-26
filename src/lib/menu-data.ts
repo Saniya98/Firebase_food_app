@@ -1,3 +1,4 @@
+
 import type { Dish } from './types';
 
 export const menuData: Dish[] = [
