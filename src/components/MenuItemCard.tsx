@@ -54,7 +54,7 @@ export function MenuItemCard({ dish }: MenuItemCardProps) {
       </CardContent>
       <CardFooter className="flex justify-between items-center p-6 pt-0">
         <p className="text-2xl font-bold text-primary">${dish.price.toFixed(2)}</p>
-        <Button onClick={handleAddToCart} className="bg-accent text-accent-foreground hover:bg-accent/90">
+        <Button onClick={handleAddToCart} className="bg-primary text-primary-foreground hover:bg-primary/90">
           <Utensils className="mr-2 h-4 w-4" />
           Add to Cart
         </Button>
