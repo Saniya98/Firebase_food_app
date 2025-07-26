@@ -21,8 +21,12 @@ export function Header() {
             </span>
           </Link>
           <div className="flex items-center gap-4">
-            <Button variant="ghost">Login</Button>
-            <Button>Sign Up</Button>
+            <Button variant="ghost" asChild>
+              <Link href="/login">Login</Link>
+            </Button>
+            <Button asChild>
+              <Link href="/signup">Sign Up</Link>
+            </Button>
             <Button
               variant="outline"
               size="icon"
