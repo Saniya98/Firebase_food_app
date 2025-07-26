@@ -6,12 +6,12 @@ export function Hero() {
     <section className="relative w-full h-[60vh] text-white">
       <div className="absolute inset-0 bg-black/60 z-10" />
       <Image
-        src="https://placehold.co/1600x900.png"
+        src="https://placehold.co/1600x900"
         alt="Assortment of tandoori dishes"
         fill
-        sizes="100vw"
-        className="object-cover"
         priority
+        className="object-cover"
+        sizes="100vw"
         data-ai-hint="indian food platter"
       />
       <div className="relative z-20 flex flex-col items-center justify-center h-full text-center px-4">
