@@ -18,14 +18,10 @@ const loginSchema = z.object({
 });
 
 export async function signup(values: z.infer<typeof signupSchema>) {
-  // This is a server action, so it will only run on the server
-  // and has access to environment variables.
   try {
     const userCredential = await createUserWithEmailAndPassword(auth, values.email, values.password);
-    // You can add additional logic here, like saving user details to a database.
     return { success: true, userId: userCredential.user.uid };
   } catch (error: any) {
-    // Firebase provides detailed error messages.
     return { success: false, error: error.message };
   }
 }
