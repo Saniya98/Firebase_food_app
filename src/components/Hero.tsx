@@ -9,6 +9,7 @@ export function Hero() {
         src="https://placehold.co/1600x900.png"
         alt="Assortment of tandoori dishes"
         fill
+        sizes="100vw"
         className="object-cover"
         priority
         data-ai-hint="indian food platter"
