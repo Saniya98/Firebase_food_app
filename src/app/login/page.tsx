@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link"
@@ -27,6 +28,7 @@ import { Footer } from "@/components/layout/Footer"
 import { Header } from "@/components/layout/Header"
 import { useToast } from "@/hooks/use-toast";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
 
 const formSchema = z.object({
   email: z.string().email({ message: "Invalid email address." }),
@@ -37,6 +39,8 @@ const formSchema = z.object({
 export default function LoginPage() {
   const { toast } = useToast();
   const router = useRouter();
+  const [isLoading, setIsLoading] = useState(false);
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -46,11 +50,14 @@ export default function LoginPage() {
   });
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
+    setIsLoading(true);
     const result = await login(values);
+    setIsLoading(false);
+
     if (result.success) {
       toast({
         title: "Logged In!",
-        description: "Welcome back!",
+        description: "Welcome back! Redirecting...",
       });
       router.push("/");
     } else {
@@ -83,7 +90,7 @@ export default function LoginPage() {
                     <FormItem>
                       <FormLabel>Email</FormLabel>
                       <FormControl>
-                        <Input placeholder="m@example.com" {...field} />
+                        <Input placeholder="m@example.com" {...field} disabled={isLoading} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -101,16 +108,16 @@ export default function LoginPage() {
                         </Link>
                       </div>
                       <FormControl>
-                        <Input type="password" {...field} />
+                        <Input type="password" {...field} disabled={isLoading} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
                   )}
                 />
-                <Button type="submit" className="w-full">
-                  Login
+                <Button type="submit" className="w-full" disabled={isLoading}>
+                  {isLoading ? "Logging In..." : "Login"}
                 </Button>
-                <Button variant="outline" className="w-full" type="button" onClick={() => toast({
+                <Button variant="outline" className="w-full" type="button" disabled={isLoading} onClick={() => toast({
                   title: "Coming Soon!",
                   description: "Google login is not yet implemented.",
                 })}>
