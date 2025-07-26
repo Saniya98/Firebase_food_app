@@ -28,7 +28,6 @@ import { Input } from "@/components/ui/input"
 import { Footer } from "@/components/layout/Footer"
 import { Header } from "@/components/layout/Header"
 import { useToast } from "@/hooks/use-toast";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 const formSchema = z.object({
@@ -40,7 +39,6 @@ const formSchema = z.object({
 
 export default function SignupPage() {
   const { toast } = useToast();
-  const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
 
   const form = useForm<z.infer<typeof formSchema>>({
@@ -58,18 +56,17 @@ export default function SignupPage() {
     const result = await signup(values);
     setIsLoading(false);
 
-    if (result.success) {
-      toast({
-        title: "Account Created!",
-        description: "You have successfully created your account. Redirecting...",
-      });
-      router.push("/");
-    } else {
+    if (result?.error) {
       toast({
         title: "Uh oh! Something went wrong.",
         description: result.error,
         variant: "destructive",
       });
+    } else {
+        toast({
+            title: "Account Created!",
+            description: "Welcome! Redirecting to homepage...",
+        });
     }
   }
 
