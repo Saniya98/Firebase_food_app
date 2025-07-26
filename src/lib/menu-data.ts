@@ -7,7 +7,7 @@ export const menuData: Dish[] = [
     description: 'Slow-cooked shank meat with a rich and spicy gravy, a true delicacy.', 
     price: 15.99, 
     prepTime: 25, 
-    image: 'https://placehold.co/600x400', 
+    image: 'https://storage.googleapis.com/project-spark-b2498295-58ca-463c-b830-743b675429a3/user/a65e08a8-a53c-482d-8647-734f6d3f2b1d/images/original.png', 
     dataAiHint: 'nihari food' 
   },
   { 
