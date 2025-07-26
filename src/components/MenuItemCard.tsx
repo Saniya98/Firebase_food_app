@@ -38,8 +38,8 @@ export function MenuItemCard({ dish }: MenuItemCardProps) {
           <Image
             src={dish.image}
             alt={dish.name}
-            layout="fill"
-            objectFit="cover"
+            fill
+            className="object-cover"
             data-ai-hint={dish.dataAiHint}
           />
         </div>

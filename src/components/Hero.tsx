@@ -8,9 +8,8 @@ export function Hero() {
       <Image
         src="https://placehold.co/1600x900.png"
         alt="Assortment of tandoori dishes"
-        layout="fill"
-        objectFit="cover"
-        className="w-full h-full"
+        fill
+        className="object-cover"
         data-ai-hint="indian food platter"
       />
       <div className="relative z-20 flex flex-col items-center justify-center h-full text-center px-4">
