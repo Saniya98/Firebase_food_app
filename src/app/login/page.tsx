@@ -4,8 +4,7 @@ import Link from "next/link"
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import { signInWithEmailAndPassword } from "firebase/auth";
-import { auth } from "@/lib/firebase";
+import { login } from "@/app/actions";
 
 import { Button } from "@/components/ui/button"
 import {
@@ -47,17 +46,17 @@ export default function LoginPage() {
   });
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
-    try {
-      await signInWithEmailAndPassword(auth, values.email, values.password);
+    const result = await login(values);
+    if (result.success) {
       toast({
         title: "Logged In!",
         description: "Welcome back!",
       });
       router.push("/");
-    } catch (error: any) {
+    } else {
       toast({
         title: "Uh oh! Something went wrong.",
-        description: error.message,
+        description: result.error,
         variant: "destructive",
       });
     }

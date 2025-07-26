@@ -4,8 +4,8 @@ import Link from "next/link"
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import { createUserWithEmailAndPassword } from "firebase/auth";
-import { auth } from "@/lib/firebase";
+import { signup } from "@/app/actions";
+
 
 import { Button } from "@/components/ui/button"
 import {
@@ -51,17 +51,17 @@ export default function SignupPage() {
   });
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
-    try {
-      await createUserWithEmailAndPassword(auth, values.email, values.password);
+    const result = await signup(values);
+    if (result.success) {
       toast({
         title: "Account Created!",
         description: "You have successfully created your account.",
       });
       router.push("/");
-    } catch (error: any) {
+    } else {
       toast({
         title: "Uh oh! Something went wrong.",
-        description: error.message,
+        description: result.error,
         variant: "destructive",
       });
     }
