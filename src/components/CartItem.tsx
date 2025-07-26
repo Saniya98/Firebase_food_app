@@ -29,6 +29,7 @@ export function CartItem({ item }: CartItemProps) {
           src={item.image}
           alt={item.name}
           fill
+          sizes="80px"
           className="object-cover"
           data-ai-hint={item.dataAiHint}
         />

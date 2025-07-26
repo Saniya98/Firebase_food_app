@@ -10,6 +10,7 @@ export function Hero() {
         alt="Assortment of tandoori dishes"
         fill
         className="object-cover"
+        priority
         data-ai-hint="indian food platter"
       />
       <div className="relative z-20 flex flex-col items-center justify-center h-full text-center px-4">
