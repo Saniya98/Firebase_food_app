@@ -6,7 +6,7 @@ export function Hero() {
     <section className="relative w-full h-[60vh] text-white">
       <div className="absolute inset-0 bg-black/60 z-10" />
       <Image
-        src="https://placehold.co/1600x900"
+        src="/images/resto.jpg"
         alt="Assortment of tandoori dishes"
         fill
         priority
